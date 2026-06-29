@@ -1,4 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This project is a Next.js recruitment website with a Supabase-backed jobs board and admin portal.
+
+## Supabase Setup (Safe Shared Project)
+
+You can use the same Supabase project as your other app without harming it.
+
+1. Keep your existing schema and tables unchanged.
+2. Create a dedicated schema just for this website: `recruitment`.
+3. Run [supabase/recruitment_schema.sql](supabase/recruitment_schema.sql) in Supabase SQL editor.
+4. Create environment variables using [.env.example](.env.example):
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+ADMIN_PORTAL_EMAIL=admin@example.com
+ADMIN_PORTAL_PASSWORD=...
+```
+
+Notes:
+- This app writes only to `recruitment.jobs`, `recruitment.job_applications`, and `recruitment-resumes` storage bucket.
+- Your existing tables (`public.courses`, `public.enrollments`, etc.) are not touched.
+
+## Admin Portal
+
+- Login: `/admin/login`
+- Dashboard: `/admin`
+- Manage Jobs: `/admin/jobs`
+- View Applications: `/admin/applications`
+
+Admin session is protected by an HTTP-only cookie set by `/api/admin/login`.
+
+## Candidate Applications
+
+- Public apply form submits to `/api/apply`
+- Resumes are uploaded to Supabase Storage bucket `recruitment-resumes`
+- Application metadata is saved in `recruitment.job_applications`
 
 ## Getting Started
 
