@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { EyeOff, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ConfirmPopup } from "@/components/ui/confirm-popup";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -38,6 +40,14 @@ export function AdminJobsPanel({ initialJobs }: AdminJobsPanelProps) {
   const router = useRouter();
   const [jobs, setJobs] = useState(initialJobs);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  type PendingAction =
+    | { type: "delete"; jobId: string; jobTitle: string }
+    | { type: "unpublish"; jobId: string; jobTitle: string }
+    | null;
+
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const [isActionLoading, setIsActionLoading] = useState(false);
 
   const [form, setForm] = useState({
     jobId: generateRandomJobId(),
@@ -128,6 +138,18 @@ export function AdminJobsPanel({ initialJobs }: AdminJobsPanelProps) {
     toast.success("Job deleted.");
   };
 
+  const handleConfirm = async () => {
+    if (!pendingAction) return;
+    setIsActionLoading(true);
+    if (pendingAction.type === "delete") {
+      await deleteJob(pendingAction.jobId);
+    } else if (pendingAction.type === "unpublish") {
+      await togglePublish(pendingAction.jobId, true);
+    }
+    setIsActionLoading(false);
+    setPendingAction(null);
+  };
+
   return (
     <div className="space-y-8">
       <section className="enterprise-card rounded-2xl border border-[var(--color-border)] bg-white p-6">
@@ -171,10 +193,22 @@ export function AdminJobsPanel({ initialJobs }: AdminJobsPanelProps) {
                   <p className="text-sm text-slate-600">{job.company} | {job.location} | {job.type}</p>
                 </div>
                 <div className="flex gap-2">
-                  <Button size="sm" variant="outline" onClick={() => togglePublish(job.id, job.is_published)}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      job.is_published
+                        ? setPendingAction({ type: "unpublish", jobId: job.id, jobTitle: job.title })
+                        : togglePublish(job.id, job.is_published)
+                    }
+                  >
                     {job.is_published ? "Unpublish" : "Publish"}
                   </Button>
-                  <Button size="sm" variant="outline" onClick={() => deleteJob(job.id)}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setPendingAction({ type: "delete", jobId: job.id, jobTitle: job.title })}
+                  >
                     Delete
                   </Button>
                 </div>
@@ -184,6 +218,38 @@ export function AdminJobsPanel({ initialJobs }: AdminJobsPanelProps) {
           {jobs.length === 0 ? <p className="text-sm text-slate-600">No jobs found.</p> : null}
         </div>
       </section>
+
+      <ConfirmPopup
+        open={pendingAction !== null}
+        title={
+          pendingAction?.type === "delete"
+            ? "Delete job?"
+            : "Unpublish job?"
+        }
+        description={
+          pendingAction?.type === "delete" ? (
+            <>
+              <strong>{pendingAction.jobTitle}</strong> will be permanently removed. This cannot be undone.
+            </>
+          ) : (
+            <>
+              <strong>{pendingAction?.jobTitle}</strong> will be hidden from the jobs board.
+            </>
+          )
+        }
+        icon={
+          pendingAction?.type === "delete" ? (
+            <Trash2 className="h-5 w-5 text-red-500" />
+          ) : (
+            <EyeOff className="h-5 w-5 text-red-500" />
+          )
+        }
+        confirmLabel={pendingAction?.type === "delete" ? "Delete" : "Unpublish"}
+        loadingLabel={pendingAction?.type === "delete" ? "Deleting..." : "Unpublishing..."}
+        onConfirm={handleConfirm}
+        onCancel={() => setPendingAction(null)}
+        isLoading={isActionLoading}
+      />
     </div>
   );
 }
