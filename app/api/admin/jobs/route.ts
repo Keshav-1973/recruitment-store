@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { requireAdminSession } from "@/lib/admin-auth";
@@ -126,6 +127,9 @@ export async function POST(request: Request) {
     if (error) {
       return NextResponse.json({ success: false, message: error.message }, { status: 400 });
     }
+
+    revalidatePath("/");
+    revalidatePath("/jobs");
 
     return NextResponse.json({ success: true, job: data });
   } catch (error) {

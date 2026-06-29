@@ -1,4 +1,5 @@
 import type { Job } from "@/types";
+import { connection } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
 
 type DbJob = {
@@ -38,6 +39,8 @@ function toJob(row: DbJob): Job {
 }
 
 export async function getPublishedJobs() {
+  await connection();
+
   let supabaseAdmin;
   try {
     supabaseAdmin = getSupabaseAdminClient();
@@ -87,6 +90,8 @@ export async function getAllJobs() {
 }
 
 export async function getJobBySlug(slug: string) {
+  await connection();
+
   let supabaseAdmin;
   try {
     supabaseAdmin = getSupabaseAdminClient();

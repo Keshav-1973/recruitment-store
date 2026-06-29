@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: "Browse open roles by location, category, and employment type.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function JobsPage() {
   const jobs = await getPublishedJobs();
 

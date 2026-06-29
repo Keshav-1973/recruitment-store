@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/admin-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase";
@@ -49,6 +50,9 @@ export async function PATCH(request: Request, context: RouteContext) {
       return NextResponse.json({ success: false, message: error.message }, { status: 400 });
     }
 
+    revalidatePath("/");
+    revalidatePath("/jobs");
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("[api/admin/jobs/[id]:PATCH]", error);
@@ -69,6 +73,9 @@ export async function DELETE(_request: Request, context: RouteContext) {
     if (error) {
       return NextResponse.json({ success: false, message: error.message }, { status: 400 });
     }
+
+    revalidatePath("/");
+    revalidatePath("/jobs");
 
     return NextResponse.json({ success: true });
   } catch (error) {
