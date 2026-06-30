@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { isAdminSession } from "@/lib/admin-auth";
+import { getAdminSessionInfo } from "@/lib/admin-auth";
 import { AdminLogoutButton } from "@/components/sections/admin-logout-button";
 
 export default async function AdminHomePage() {
-  const isAuthed = await isAdminSession();
+  const session = await getAdminSessionInfo();
+  const isAuthed = session.isAuthenticated;
 
   if (!isAuthed) {
     redirect("/admin/login");
@@ -21,7 +22,7 @@ export default async function AdminHomePage() {
         <p className="text-slate-600">Manage jobs and review applicant submissions from one place.</p>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Link
           href="/admin/jobs"
           className="enterprise-card rounded-2xl border border-[var(--color-border)] bg-white p-6"
@@ -36,6 +37,22 @@ export default async function AdminHomePage() {
           <h2 className="text-xl font-semibold text-[var(--color-ink)]">View applications</h2>
           <p className="mt-2 text-sm text-slate-600">Review candidate data and resume links.</p>
         </Link>
+        <Link
+          href="/admin/callback-requests"
+          className="enterprise-card rounded-2xl border border-[var(--color-border)] bg-white p-6"
+        >
+          <h2 className="text-xl font-semibold text-[var(--color-ink)]">Callback requests</h2>
+          <p className="mt-2 text-sm text-slate-600">See inbound hiring and project call-back leads.</p>
+        </Link>
+        {session.isOwner ? (
+          <Link
+            href="/admin/users"
+            className="enterprise-card rounded-2xl border border-[var(--color-border)] bg-white p-6"
+          >
+            <h2 className="text-xl font-semibold text-[var(--color-ink)]">Admin users</h2>
+            <p className="mt-2 text-sm text-slate-600">Owner-only management for admin and owner accounts.</p>
+          </Link>
+        ) : null}
       </section>
     </div>
   );

@@ -50,7 +50,7 @@ export function AdminJobsPanel({ initialJobs }: AdminJobsPanelProps) {
   const [isActionLoading, setIsActionLoading] = useState(false);
 
   const [form, setForm] = useState({
-    jobId: generateRandomJobId(),
+    jobId: "",
     title: "",
     company: "",
     location: "",

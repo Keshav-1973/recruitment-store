@@ -18,6 +18,10 @@ export const contactSchema = z.object({
   message: z.string().min(10, "Please add a short message."),
 });
 
+export const footerCallbackSchema = z.object({
+  email: z.string().email("Please enter a valid email."),
+});
+
 export const requestTalentSchema = z.object({
   companyName: z.string().min(2, "Please enter your company name."),
   contactName: z.string().min(2, "Please enter your name."),
@@ -72,6 +76,7 @@ export function validateResumeFile(file: File | null | undefined): string | null
 }
 
 export type ContactInput = z.infer<typeof contactSchema>;
+export type FooterCallbackInput = z.infer<typeof footerCallbackSchema>;
 export type RequestTalentInput = z.infer<typeof requestTalentSchema>;
 export type ApplyInput = z.infer<typeof applySchema>;
 export type ResumeSubmissionInput = z.infer<typeof resumeSubmissionSchema>;
