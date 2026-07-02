@@ -33,7 +33,11 @@ export default function ContactPage() {
           </Card>
           <Card className="enterprise-card">
             <h3 className="font-semibold text-[var(--color-ink)]">Phone and email</h3>
-            <p className="mt-2 text-sm text-slate-600">+1 (805) 302 2666</p>
+            <p className="mt-2 text-sm text-slate-600">
+              <a href="tel:+18053022666" className="hover:text-[var(--color-primary)] hover:underline">
+                +1 (805) 302 2666
+              </a>
+            </p>
             <p className="text-sm text-slate-600">hello@jobsolutionsllc.com</p>
           </Card>
           <Card className="enterprise-card">

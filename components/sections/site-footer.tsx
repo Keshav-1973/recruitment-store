@@ -10,7 +10,12 @@ export function SiteFooter() {
           <p className="text-sm text-slate-600">
             Hiring and workforce solutions for growing businesses and career-focused professionals.
           </p>
-          <p className="text-sm text-slate-600">+1 (805) 302 2666 | hello@jobsolutionsllc.com</p>
+          <p className="text-sm text-slate-600">
+            <a href="tel:+18053022666" className="hover:text-[var(--color-primary)] hover:underline">
+              +1 (805) 302 2666
+            </a>{" "}
+            | hello@jobsolutionsllc.com
+          </p>
         </div>
 
         <div>
