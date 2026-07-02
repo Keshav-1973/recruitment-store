@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: post.title,
     description: post.excerpt,
     openGraph: {
-      title: `${post.title} | Harbor Bridge Staffing`,
+      title: `${post.title} | JobSolutions LLC`,
       description: post.excerpt,
     },
   };

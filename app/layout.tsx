@@ -13,19 +13,19 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://harborbridgestaffing.com"),
+  metadataBase: new URL("https://jobsolutionsllc.com"),
   title: {
-    default: "Harbor Bridge Staffing | Recruitment and Staffing Agency",
-    template: "%s | Harbor Bridge Staffing",
+    default: "JobSolutions LLC | Hiring and Workforce Solutions",
+    template: "%s | JobSolutions LLC",
   },
   description:
-    "Harbor Bridge Staffing helps US employers hire dependable talent and helps job seekers find work that fits.",
+    "JobSolutions LLC helps employers hire faster and supports job seekers with clear, responsive recruiting.",
   openGraph: {
-    title: "Harbor Bridge Staffing",
+    title: "JobSolutions LLC",
     description:
-      "US staffing agency for permanent, contract, and temp-to-hire hiring.",
-    url: "https://harborbridgestaffing.com",
-    siteName: "Harbor Bridge Staffing",
+      "Hiring and workforce solutions for direct hire, contract, and project-based roles.",
+    url: "https://jobsolutionsllc.com",
+    siteName: "JobSolutions LLC",
     locale: "en_US",
     type: "website",
   },

@@ -4,7 +4,7 @@ import { industries } from "@/data/industries";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "See the industry verticals Harbor Bridge Staffing supports across the US.",
+  description: "See the industry verticals JobSolutions LLC supports across the US.",
 };
 
 function slugify(value: string) {

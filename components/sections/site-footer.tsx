@@ -6,11 +6,11 @@ export function SiteFooter() {
     <footer className="mt-12 border-t border-[var(--color-border)] bg-white text-slate-700">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
-          <h3 className="text-lg font-bold text-[var(--color-ink)]">Harbor Bridge Systems</h3>
+          <h3 className="text-lg font-bold text-[var(--color-ink)]">JobSolutions LLC</h3>
           <p className="text-sm text-slate-600">
-            Technology solutions and workforce services for enterprise and mid-market teams.
+            Hiring and workforce solutions for growing businesses and career-focused professionals.
           </p>
-          <p className="text-sm text-slate-600">(312) 555-0148 | hello@harborbridgestaffing.com</p>
+          <p className="text-sm text-slate-600">+1 (805) 302 2666 | hello@jobsolutionsllc.com</p>
         </div>
 
         <div>
@@ -43,7 +43,7 @@ export function SiteFooter() {
 
       <div className="border-t border-[var(--color-border)] bg-[#faf6f7]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-slate-600 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <p>© {new Date().getFullYear()} Harbor Bridge Staffing. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} JobSolutions LLC. All rights reserved.</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/privacy-policy" className="hover:text-[var(--color-primary)]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[var(--color-primary)]">Terms of Service</Link>

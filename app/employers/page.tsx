@@ -4,7 +4,7 @@ import { RequestTalentForm } from "@/components/sections/forms/request-talent-fo
 
 export const metadata: Metadata = {
   title: "For Employers",
-  description: "Learn how Harbor Bridge Staffing helps employers hire full-time, contract, and temp talent.",
+  description: "Learn how JobSolutions LLC supports direct hire, contract staffing, and scalable recruiting delivery.",
 };
 
 export default function EmployersPage() {
@@ -14,7 +14,7 @@ export default function EmployersPage() {
         <p className="section-kicker">For Employers</p>
         <h1 className="text-4xl font-bold text-[var(--color-ink)]">Staffing support for hiring teams</h1>
         <p className="max-w-3xl text-slate-600">
-          We support US employers that need to hire quickly without lowering the bar. You get honest market feedback and steady communication.
+          We support US employers that need to hire quickly without lowering quality. You get structured recruiting execution, market feedback, and transparent weekly communication.
         </p>
       </section>
 
@@ -60,14 +60,40 @@ export default function EmployersPage() {
             <li>Compensation and market guidance up front</li>
             <li>Support through offer and onboarding</li>
           </ul>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Delivery model</h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Dedicated recruiters, structured scorecards, and role-level reporting so hiring managers can make faster decisions.
+            </p>
+          </Card>
         </div>
         <Card className="enterprise-card lg:col-span-3">
           <h2 className="text-2xl font-bold text-[var(--color-ink)]">Request Talent</h2>
-          <p className="mt-2 text-sm text-slate-600">Share your hiring needs and we will follow up quickly.</p>
+          <p className="mt-2 text-sm text-slate-600">
+            Share your hiring needs and we will follow up quickly with a recruiting plan, market perspective, and expected next steps.
+          </p>
           <div className="mt-6">
             <RequestTalentForm />
           </div>
         </Card>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold text-[var(--color-ink)]">What a partnership includes</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Intake and calibration</h3>
+            <p className="mt-2 text-sm text-slate-600">Role alignment on skills, must-haves, interview stages, and compensation range.</p>
+          </Card>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Candidate delivery</h3>
+            <p className="mt-2 text-sm text-slate-600">Pre-screened candidates with concise notes tied to role-specific requirements.</p>
+          </Card>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Process management</h3>
+            <p className="mt-2 text-sm text-slate-600">Interview coordination, feedback loops, and offer-stage support through start date.</p>
+          </Card>
+        </div>
       </section>
     </div>
   );

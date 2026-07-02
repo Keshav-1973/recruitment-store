@@ -22,10 +22,10 @@ import { getPublishedJobs } from "@/lib/jobs-repository";
 export const metadata: Metadata = {
   title: "Technology Solutions and IT Staffing Services",
   description:
-    "Technology consulting, cybersecurity, cloud modernization, and workforce solutions with faster delivery cycles.",
+    "Technology consulting, cloud and cybersecurity support, and workforce solutions delivered by JobSolutions LLC.",
   openGraph: {
-    title: "Harbor Bridge Systems",
-    description: "Technology and staffing solutions for enterprise teams.",
+    title: "JobSolutions LLC",
+    description: "Technology and workforce solutions for growing teams.",
   },
 };
 
@@ -105,7 +105,7 @@ export default async function HomePage() {
           <div className="space-y-5">
             <p className="section-kicker">Technology Solutions and Workforce Services</p>
             <h1 className="text-4xl font-extrabold leading-tight text-[var(--color-ink)] sm:text-5xl">
-              Enterprise-grade technology delivery.
+              <span>Enterprise-grade technology delivery.</span>
               <span className="block text-[var(--color-primary)]">Without enterprise overhead.</span>
             </h1>
             <div className="flex flex-wrap gap-2 text-xs font-semibold text-[var(--color-primary)] sm:text-sm">
@@ -133,7 +133,7 @@ export default async function HomePage() {
           </div>
           <Card className="enterprise-card relative overflow-hidden p-8">
             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(240,0,1,0.22),transparent_70%)]" aria-hidden="true" />
-            <p className="section-kicker">Why Harbor Bridge Systems</p>
+            <p className="section-kicker">Why JobSolutions LLC</p>
             <h2 className="text-2xl font-bold text-[var(--color-ink)]">Engineering-led. Mission-critical. Delivered.</h2>
             <p className="mt-3 text-sm text-slate-700">
               Four practice areas built for programs that define your organization&apos;s next five years.
@@ -154,7 +154,7 @@ export default async function HomePage() {
       </section>
 
       <section id="services" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <p className="section-kicker">Why Harbor Bridge Systems</p>
+        <p className="section-kicker">Why JobSolutions LLC</p>
         <h2 className="text-3xl font-bold text-[var(--color-ink)]">Engineering-led. Mission-critical. Delivered.</h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Four practice areas built to support programs that cannot afford hiring delay.
@@ -232,7 +232,7 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <p className="section-kicker">In a Nutshell</p>
-        <h2 className="text-3xl font-bold text-[var(--color-ink)]">Here is Harbor Bridge in one view</h2>
+        <h2 className="text-3xl font-bold text-[var(--color-ink)]">JobSolutions LLC in one view</h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <Card className="space-y-4">
             <h3 className="text-xl font-bold text-[var(--color-ink)]">What makes this model work</h3>

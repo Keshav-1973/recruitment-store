@@ -48,17 +48,17 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#f1dde0] glass-header">
       <div className="bg-[var(--color-navy)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs text-slate-100 sm:px-6 lg:px-8">
-          <p>Meet Harbor Bridge at Talent Summit 2026 | Booth 205</p>
+          <p>JobSolutions LLC | Fast hiring support for employers and candidates</p>
           <Link href="/contact" className="font-semibold text-white underline-offset-4 hover:underline">
-            Book Your Meeting
+            Talk With Our Team
           </Link>
         </div>
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-[var(--color-ink)]">
-          Harbor Bridge
-          <span className="ml-1 text-[var(--color-primary)]">Systems</span>
+          JobSolutions
+          <span className="ml-1 text-[var(--color-primary)]">LLC</span>
         </Link>
 
         <nav ref={navRef} className="hidden items-center gap-6 md:flex" aria-label="Main navigation">

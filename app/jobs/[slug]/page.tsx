@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: JobDetailPageProps): Promise<
     title: `${job.title} - ${job.location}`,
     description: job.summary,
     openGraph: {
-      title: `${job.title} | Harbor Bridge Staffing`,
+      title: `${job.title} | JobSolutions LLC`,
       description: job.summary,
     },
   };

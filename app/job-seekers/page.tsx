@@ -4,7 +4,7 @@ import { ResumeSubmissionForm } from "@/components/sections/forms/resume-submiss
 
 export const metadata: Metadata = {
   title: "For Job Seekers",
-  description: "Submit your resume and learn how our recruiting process works.",
+  description: "Submit your resume and learn how JobSolutions LLC supports your search from application to offer.",
 };
 
 export default function JobSeekersPage() {
@@ -14,7 +14,7 @@ export default function JobSeekersPage() {
         <p className="section-kicker">For Job Seekers</p>
         <h1 className="text-4xl font-bold text-[var(--color-ink)]">Job search support that feels clear and honest</h1>
         <p className="max-w-3xl text-slate-600">
-          We help you find roles that match your skills, pay expectations, and schedule. And we keep you informed through each step.
+          We help you find roles that match your skills, compensation goals, work preferences, and career path. You get direct communication and clear next steps from first submission to final decision.
         </p>
       </section>
 
@@ -47,14 +47,38 @@ export default function JobSeekersPage() {
             <h3 className="font-semibold text-[var(--color-ink)]">Offer decision guide</h3>
             <p className="mt-2 text-sm text-slate-600">Compare pay, growth, schedule, and team fit before saying yes.</p>
           </Card>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Communication standards</h3>
+            <p className="mt-2 text-sm text-slate-600">We share updates as decisions happen and never leave your application status unclear.</p>
+          </Card>
         </div>
         <Card className="enterprise-card lg:col-span-3">
           <h2 className="text-2xl font-bold text-[var(--color-ink)]">Submit your resume</h2>
-          <p className="mt-2 text-sm text-slate-600">Upload your resume and tell us what you are looking for.</p>
+          <p className="mt-2 text-sm text-slate-600">
+            Upload your resume and share what you are targeting. Include preferred role type, location, pay range, and start timeline so we can prioritize the right opportunities.
+          </p>
           <div className="mt-6">
             <ResumeSubmissionForm />
           </div>
         </Card>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold text-[var(--color-ink)]">What to expect after you apply</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Initial review</h3>
+            <p className="mt-2 text-sm text-slate-600">Our team reviews your resume and role fit, then contacts you for next steps.</p>
+          </Card>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Role matching</h3>
+            <p className="mt-2 text-sm text-slate-600">We share opportunities aligned to your skills, preferences, and compensation goals.</p>
+          </Card>
+          <Card className="enterprise-card">
+            <h3 className="font-semibold text-[var(--color-ink)]">Interview support</h3>
+            <p className="mt-2 text-sm text-slate-600">We provide prep guidance, feedback context, and offer-stage support.</p>
+          </Card>
+        </div>
       </section>
     </div>
   );
